@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-0144
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sheepgoatfarmoperations.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-0144")
+  (:iri-base "https://itonami.cloud/ns/sheep-goat-farm-operations#")
+
+  (class :sheep-goat-farm-operations/FlockRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:sheep-goat-farm-operations/DomainGovernedArtifact])
+    (:primary-key :sheep-goat-farm-operations/entityId)
+    (:required [:sheep-goat-farm-operations/entityId :sheep-goat-farm-operations/species :sheep-goat-farm-operations/breed :sheep-goat-farm-operations/headCount :sheep-goat-farm-operations/penAssignment :sheep-goat-farm-operations/lastHealthCheck])
+    (:invariant "An advisory proposal must reference exactly one FlockRecord and propose a single HusbandryBatch activityType.")
+    (:meaning "Advisory layer that proposes husbandry operations based on flock state and historical data."))
+
+  (class :sheep-goat-farm-operations/HusbandryBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:sheep-goat-farm-operations/DomainGovernedArtifact])
+    (:primary-key :sheep-goat-farm-operations/entityId)
+    (:required [:sheep-goat-farm-operations/entityId :sheep-goat-farm-operations/activityType :sheep-goat-farm-operations/batchDate :sheep-goat-farm-operations/quantityProcessed :sheep-goat-farm-operations/notes :sheep-goat-farm-operations/governorApproved])
+    (:invariant "Every GovernorDecision must be produced before any HusbandryBatch with governorApproved=true is committed.")
+    (:meaning "Governor-gated actor that validates, approves, or escalates proposed operations before commit."))
+
+  (class :sheep-goat-farm-operations/GrazingRotation
+    (:extends [:kotoba/Resource])
+    (:implements [:sheep-goat-farm-operations/DomainGovernedArtifact])
+    (:primary-key :sheep-goat-farm-operations/entityId)
+    (:required [:sheep-goat-farm-operations/entityId :sheep-goat-farm-operations/pastureId :sheep-goat-farm-operations/startDate :sheep-goat-farm-operations/endDate :sheep-goat-farm-operations/carryingCapacity :sheep-goat-farm-operations/rotationStatus])
+    (:invariant "An operation must traverse all phases in order; no phase may be skipped or revisited without explicit escalation.")
+    (:meaning "Phase-gate state machine (advise -> govern -> phase-gate -> commit | escalate | hold) per ADR-2607011000."))
+
+  (class :sheep-goat-farm-operations/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:sheep-goat-farm-operations/DomainGovernedArtifact])
+    (:primary-key :sheep-goat-farm-operations/entityId)
+    (:required [:sheep-goat-farm-operations/entityId :sheep-goat-farm-operations/supplierName :sheep-goat-farm-operations/orderDate :sheep-goat-farm-operations/totalCost :sheep-goat-farm-operations/deliveryDate :sheep-goat-farm-operations/isFulfilled])
+    (:invariant "A FlockRecord must exist in the registry before any HusbandryBatch or SupplyOrder can reference it.")
+    (:meaning "Pure-function registry in flockops.registry that validates facility registration and cost-threshold checks."))
+
+  (class :sheep-goat-farm-operations/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:sheep-goat-farm-operations/DomainGovernedArtifact])
+    (:primary-key :sheep-goat-farm-operations/entityId)
+    (:required [:sheep-goat-farm-operations/entityId :sheep-goat-farm-operations/decisionType :sheep-goat-farm-operations/rationale :sheep-goat-farm-operations/decisionTimestamp :sheep-goat-farm-operations/costThresholdMet :sheep-goat-farm-operations/closedOpAllowlisted])
+    (:invariant "Derived facts must be reproducible from the original HusbandryBatch properties without external state.")
+    (:meaning "Pure-function fact extraction in flockops.facts that derives operational facts from raw batch data."))
+
+  (class :sheep-goat-farm-operations/Pasture
+    (:extends [:kotoba/Resource])
+    (:implements [:sheep-goat-farm-operations/DomainGovernedArtifact])
+    (:primary-key :sheep-goat-farm-operations/entityId)
+    (:required [:sheep-goat-farm-operations/entityId :sheep-goat-farm-operations/areaHectares :sheep-goat-farm-operations/vegetationScore :sheep-goat-farm-operations/lastRestPeriod :sheep-goat-farm-operations/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical land area designated for grazing, with capacity and condition tracking."))
+
+  (relation :sheep-goat-farm-operations/flockHasHusbandryBatch
+    (:from :sheep-goat-farm-operations/FlockRecord)
+    (:to :sheep-goat-farm-operations/HusbandryBatch)
+    (:foreign-key :sheep-goat-farm-operations/entityId))
+
+  (relation :sheep-goat-farm-operations/grazingRotationAssignsFlock
+    (:from :sheep-goat-farm-operations/GrazingRotation)
+    (:to :sheep-goat-farm-operations/FlockRecord)
+    (:foreign-key :sheep-goat-farm-operations/entityId))
+
+  (relation :sheep-goat-farm-operations/grazingRotationUsesPasture
+    (:from :sheep-goat-farm-operations/GrazingRotation)
+    (:to :sheep-goat-farm-operations/Pasture)
+    (:foreign-key :sheep-goat-farm-operations/entityId))
+
+  (relation :sheep-goat-farm-operations/supplyOrderForFlock
+    (:from :sheep-goat-farm-operations/SupplyOrder)
+    (:to :sheep-goat-farm-operations/FlockRecord)
+    (:foreign-key :sheep-goat-farm-operations/entityId))
+
+  (relation :sheep-goat-farm-operations/governorDecisionGatesBatch
+    (:from :sheep-goat-farm-operations/GovernorDecision)
+    (:to :sheep-goat-farm-operations/HusbandryBatch)
+    (:foreign-key :sheep-goat-farm-operations/entityId))
+
+  (action :sheep-goat-farm-operations/log-husbandry-batch
+    (:target :sheep-goat-farm-operations/HusbandryBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new husbandry batch (feeding, shearing, breeding, or health-check) against a flock."))
+
+  (action :sheep-goat-farm-operations/schedule-grazing-rotation
+    (:target :sheep-goat-farm-operations/GrazingRotation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a grazing-rotation plan assigning a flock to a pasture for a defined period."))
+
+  (action :sheep-goat-farm-operations/place-supply-order
+    (:target :sheep-goat-farm-operations/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new procurement order for farm supplies linked to a flock operation."))
+
+  (action :sheep-goat-farm-operations/record-governor-decision
+    (:target :sheep-goat-farm-operations/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a governor decision (commit, escalate, or hold) for an operation phase with audit trail."))
+
+  (action :sheep-goat-farm-operations/update-pasture-condition
+    (:target :sheep-goat-farm-operations/Pasture)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the vegetation score and rest-period tracking for a pasture."))
+
+)
