@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FlockRecord } from './FlockRecord.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isic0144ConceptNode } from './Isic0144ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HusbandryBatch {
+export namespace Isic0144CrosswalkEdge {
   export type PropertyKeys =
-    | 'activityType'
-    | 'batchDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'notes'
-    | 'quantityProcessed'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly flockRecord: $SingleLinkAccessor<FlockRecord>;
-    readonly governorDecision: $SingleLinkAccessor<GovernorDecision>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic0144ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activityType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchDate'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchDate: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace HusbandryBatch {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +82,33 @@ export namespace HusbandryBatch {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'MappingRelation'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityProcessed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantityProcessed: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace HusbandryBatch {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HusbandryBatch, HusbandryBatch.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0144CrosswalkEdge, Isic0144CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HusbandryBatch.Props = keyof HusbandryBatch.Props,
-  > = $Osdk.Instance<HusbandryBatch, OPTIONS, K>;
+    K extends keyof Isic0144CrosswalkEdge.Props = keyof Isic0144CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic0144CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HusbandryBatch.Props = keyof HusbandryBatch.Props,
+    K extends keyof Isic0144CrosswalkEdge.Props = keyof Isic0144CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HusbandryBatch extends $ObjectTypeDefinition {
+export interface Isic0144CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HusbandryBatch';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0144CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HusbandryBatch.ObjectSet;
-    props: HusbandryBatch.Props;
-    linksType: HusbandryBatch.Links;
-    strictProps: HusbandryBatch.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'HusbandryBatch';
-    description: 'A logged batch of husbandry activity (feeding, shearing, breeding, or health-check) tied to a specific flock.';
-    displayName: 'Husbandry Batch';
+    objectSet: Isic0144CrosswalkEdge.ObjectSet;
+    props: Isic0144CrosswalkEdge.Props;
+    linksType: Isic0144CrosswalkEdge.Links;
+    strictProps: Isic0144CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic0144CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-0144 concepts to external registries.';
+    displayName: 'ISIC-0144 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,30 @@ export interface HusbandryBatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      flockRecord: $ObjectMetadata.Link<FlockRecord, false>;
-      governorDecision: $ObjectMetadata.Link<GovernorDecision, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic0144ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityType'
+       *   display name: 'CanonicalTargetId'
        */
-      activityType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchDate'
+       *   display name: 'ConceptNodeId'
        */
-      batchDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +193,15 @@ export interface HusbandryBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +217,33 @@ export interface HusbandryBatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'MappingRelation'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'OntologyVerificationState'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityProcessed'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantityProcessed: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface HusbandryBatch extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HusbandryBatch';
+    rid: 'ri.Isic0144CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HusbandryBatch = {
+export const Isic0144CrosswalkEdge = {
   type: 'object',
-  apiName: 'HusbandryBatch',
+  apiName: 'Isic0144CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HusbandryBatch',
+    rid: 'ri.Isic0144CrosswalkEdge',
   },
-} satisfies HusbandryBatch & { internalDoNotUseMetadata: { rid: string } } as HusbandryBatch;
+} satisfies Isic0144CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic0144CrosswalkEdge;
