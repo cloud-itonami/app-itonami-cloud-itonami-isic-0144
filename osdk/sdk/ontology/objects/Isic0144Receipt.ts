@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GrazingRotation } from './GrazingRotation.js';
+import type { Isic0144SchemeEntry } from './Isic0144SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,31 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Pasture {
+export namespace Isic0144Receipt {
   export type PropertyKeys =
-    | 'areaHectares'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastRestPeriod'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vegetationScore';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly grazingRotations: $SingleLinkAccessor<GrazingRotation>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic0144SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AreaHectares'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly areaHectares: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +58,6 @@ export namespace Pasture {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,15 +70,39 @@ export namespace Pasture {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRestPeriod'
+     *   display name: 'ReceiptId'
      */
-    readonly lastRestPeriod: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,41 +118,41 @@ export namespace Pasture {
     /**
      *   property status: active
      *
-     *   display name: 'VegetationScore'
+     *   display name: 'VerifiedAt'
      */
-    readonly vegetationScore: $PropType['double'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Pasture, Pasture.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic0144Receipt, Isic0144Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Pasture.Props = keyof Pasture.Props,
-  > = $Osdk.Instance<Pasture, OPTIONS, K>;
+    K extends keyof Isic0144Receipt.Props = keyof Isic0144Receipt.Props,
+  > = $Osdk.Instance<Isic0144Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Pasture.Props = keyof Pasture.Props,
+    K extends keyof Isic0144Receipt.Props = keyof Isic0144Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Pasture extends $ObjectTypeDefinition {
+export interface Isic0144Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Pasture';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic0144Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Pasture.ObjectSet;
-    props: Pasture.Props;
-    linksType: Pasture.Links;
-    strictProps: Pasture.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'Pasture';
-    description: 'A physical land area designated for grazing, with capacity and condition tracking.';
-    displayName: 'Pasture';
+    objectSet: Isic0144Receipt.ObjectSet;
+    props: Isic0144Receipt.Props;
+    linksType: Isic0144Receipt.Links;
+    strictProps: Isic0144Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic0144Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-0144.';
+    displayName: 'ISIC-0144 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,24 +160,24 @@ export interface Pasture extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      grazingRotations: $ObjectMetadata.Link<GrazingRotation, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic0144SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AreaHectares'
+       *   display name: 'CanonicalTargetId'
        */
-      areaHectares: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,12 +193,6 @@ export interface Pasture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,15 +205,39 @@ export interface Pasture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRestPeriod'
+       *   display name: 'ReceiptId'
        */
-      lastRestPeriod: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,25 +253,25 @@ export interface Pasture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VegetationScore'
+       *   display name: 'VerifiedAt'
        */
-      vegetationScore: $PropertyDef<'double', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.Pasture';
+    rid: 'ri.Isic0144Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Pasture = {
+export const Isic0144Receipt = {
   type: 'object',
-  apiName: 'Pasture',
+  apiName: 'Isic0144Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Pasture',
+    rid: 'ri.Isic0144Receipt',
   },
-} satisfies Pasture & { internalDoNotUseMetadata: { rid: string } } as Pasture;
+} satisfies Isic0144Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic0144Receipt;
